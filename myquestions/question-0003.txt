@@ -1,0 +1,11 @@
+El Problema:
+Trabajas con series temporales de ventas diarias y necesitas generar características (features) para entrenar un modelo predictivo. Tienes un DataFrame con fechas y valores de ventas, pero el modelo necesita información sobre el comportamiento pasado para predecir el futuro.
+
+Tu Misión:
+Escribe una función llamada generar_features_ventas(df, fecha_col, venta_col, ventanas) que realice lo siguiente:
+
+- Asegure que el DataFrame esté ordenado cronológicamente por la columna de fecha (`fecha_col`).
+- Genere nuevas columnas de "lag" (retardo) para la columna de ventas (`venta_col`) basándose en una lista de días atrás especificada en `ventanas` (por ejemplo, si ventanas=[1, 7], crear columnas con las ventas de hace 1 día y hace 7 días).
+- Calcule una media móvil (rolling mean) de las ventas utilizando la ventana más grande especificada en la lista `ventanas` (excluyendo el día actual para evitar data leakage).
+- Elimine las filas que contengan valores nulos (NaN) generados por los lags y la media móvil.
+- Devuelva el DataFrame modificado con las nuevas columnas de features agregadas y las filas incompletas eliminadas, listo para el entrenamiento.

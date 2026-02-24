@@ -1,0 +1,13 @@
+El Problema:
+
+Trabajas con un conjunto de datos de electroencefalografía (EEG) que registra la actividad cerebral de un paciente a través de múltiples electrodos. Antes de entrenar un modelo para detectar convulsiones, necesitas extraer características estadísticas relevantes de la señal cruda, específicamente la energía de la señal en ventanas de tiempo deslizantes.
+
+Tu Misión:
+
+Escribe una función llamada `calcular_energia_tiempos(df, ventana)` que realice lo siguiente:
+
+1.  Reciba un DataFrame de pandas `df` donde cada columna representa un electrodo (sensor) y las filas son muestras temporales consecutivas.
+2.  Reciba un entero `ventana` que define el tamaño del segmento de tiempo (número de filas) para el análisis.
+3.  Calcule la "energía" de la señal para cada bloque deslizante (rolling window) de tamaño `ventana`. La energía se define aquí como la suma de los cuadrados de los valores en la ventana ($\sum x^2$).
+4.  Debes asegurarte de que el resultado esté alineado al centro de la ventana (center=True) y que los bordes donde no hay suficientes datos se rellenen con 0 en lugar de NaN.
+5.  Devuelva un nuevo DataFrame de pandas con los valores de energía transformados, conservando los nombres de las columnas originales.

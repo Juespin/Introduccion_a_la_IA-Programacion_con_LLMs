@@ -1,0 +1,32 @@
+## El Problema
+En el aprendizaje supervisado, entrenar un modelo es solo la mitad del trabajo. Evaluar su 
+rendimiento correctamente es crucial. A menudo, la "exactitud" (accuracy) no es suficiente, 
+especialmente cuando las clases están desbalanceadas. Necesitas una herramienta que calcule 
+métricas más detalladas a partir de las predicciones de tu modelo.
+
+## Tu Misión
+Debes desarrollar una función en Python llamada `evaluar_clasificacion` que calcule la matriz de
+confusión y métricas clave (Precisión, Recall y F1-Score) para un problema de clasificación binaria.
+
+**Argumentos:**
+1. `y_true` (numpy.array o lista): Array con las etiquetas reales (0 o 1).
+2. `y_pred` (numpy.array o lista): Array con las etiquetas predichas por el modelo (0 o 1).
+
+**Comportamiento esperado:**
+1. Calcular los cuatro componentes de la matriz de confusión:
+   - **Verdaderos Positivos (TP):** Casos donde y_true=1 y y_pred=1.
+   - **Falsos Positivos (FP):**     Casos donde y_true=0 y y_pred=1.
+   - **Verdaderos Negativos (TN):** Casos donde y_true=0 y y_pred=0.
+   - **Falsos Negativos (FN):**     Casos donde y_true=1 y y_pred=0.
+   
+2. Calcular las siguientes métricas utilizando las fórmulas estándar:
+   - **Precisión (Precision):** TP / (TP + FP). (Si el denominador es 0, devolver 0).
+   - **Sensibilidad (Recall):** TP / (TP + FN). (Si el denominador es 0, devolver 0).
+   - **F1-Score:** 2 * (Precision * Recall) / (Precision + Recall). (Si el denominador es 0, devolver 0).
+
+**Retorno:**
+- Un diccionario de Python con las siguientes claves y sus respectivos valores calculados (float):
+  - `'matriz_confusion'`: Una lista de listas o array representando [[TN, FP], [FN, TP]].
+  - `'precision'`: El valor de precisión calculado.
+  - `'recall'`: El valor de recall calculado.
+  - `'f1_score'`: El valor de F1-Score calculado.

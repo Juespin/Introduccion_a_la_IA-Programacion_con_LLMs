@@ -1,0 +1,11 @@
+El Problema:
+
+Trabajas con datos de expresión génica de pacientes oncológicos. Tienes un DataFrame de pandas donde las filas representan muestras de pacientes y las columnas representan genes con conteos crudos de ARN-Seq ("raw counts"). Para realizar un análisis diferencial, es crucial normalizar estos datos y filtrar el ruido de fondo, ya que los conteos crudos tienen una distribución sesgada y rangos muy variables.
+
+Tu Misión: Escribe una función llamada `normalizar_expresion(df, threshold)` que realice lo siguiente:
+
+1. Identifique y elimine las columnas (genes) que no cumplan con el criterio de expresión mínima: mantener solo aquellos genes cuyo promedio de conteos a través de todas las muestras sea mayor estricto que `threshold`.
+2. Aplique una transformación logarítmica (log2) a los datos restantes para estabilizar la varianza. Para evitar errores matemáticos con el logaritmo de cero, debes sumar 1 a todos los valores antes de transformar (log2(x + 1)).
+3. Calcule el Z-score de cada gen (columna) sobre las muestras transformadas para resaltar la expresión diferencial relativa.
+
+Devuelva un DataFrame de pandas con los datos filtrados, transformados y normalizados.
